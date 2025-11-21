@@ -1,7 +1,8 @@
 package com.dam.mvvm_basic
 
-import android.util.Log
 import androidx.compose.runtime.mutableStateOf
+import android.util.Log
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -13,6 +14,10 @@ class MyViewModel(): ViewModel() {
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
 
+    private var CALiveData = MutableLiveData<String>()
+    val ValCALiveData : LiveData<String> get() = CALiveData
+    var EstAux = EstadosAuxiliares.AUX1.txt
+
     // estados del juego
     // usamos LiveData para que la IU se actualice
     // patron de diseño observer
@@ -21,6 +26,10 @@ class MyViewModel(): ViewModel() {
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
     var _numbers = mutableStateOf(0)
+
+    init {
+        CALiveData.value = Datos.numeroCA
+    }
 
     // inicializamos variables cuando instanciamos
     init {
@@ -70,23 +79,60 @@ class MyViewModel(): ViewModel() {
         }
     }
 
+    fun comprobarCuenta(cuentaAtras: String){
+        if(cuentaAtras == ""){
+            EstAux = EstadosAuxiliares.AUX6.txt
+            Log.d(TAG_LOG, "Error")
+            estadoLiveData.value = Estados.INICIO
+        }
+
+    }
+
     /**
      * Corutina que lanza estados auxiliares
      */
     fun estadosAuxiliares() {
         viewModelScope.launch {
-            // guardamos el estado auxiliar
-            var estadoAux = EstadosAuxiliares.AUX1
+            EstAux = EstadosAuxiliares.AUX1.txt
+            setCuentaAtras(EstAux)
+            Log.d(TAG_LOG, EstAux)
+            delay(1000)
 
-            // hacemos un cambio a tres estados auxiliares
-            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            delay(1500)
-            estadoAux = EstadosAuxiliares.AUX2
-            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            delay(1500)
-            estadoAux = EstadosAuxiliares.AUX3
-            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            delay(1500)
+            EstAux = EstadosAuxiliares.AUX2.txt
+            setCuentaAtras(EstAux)
+            Log.d(TAG_LOG, EstAux)
+            delay(1000)
+
+            EstAux = EstadosAuxiliares.AUX3.txt
+            setCuentaAtras(EstAux)
+            Log.d(TAG_LOG, EstAux)
+            delay(1000)
+
+            EstAux = EstadosAuxiliares.AUX4.txt
+            setCuentaAtras(EstAux)
+            Log.d(TAG_LOG, EstAux)
+            delay(1000)
+
+            EstAux = EstadosAuxiliares.AUX5.txt
+            comprobarCuenta(EstAux)
+            setCuentaAtras(EstAux)
+            Log.d(TAG_LOG, EstAux)
+            delay(1000)
+
+            EstAux = EstadosAuxiliares.AUX6.txt
+            comprobarCuenta(EstAux)
+            setCuentaAtras(EstAux)
+            Log.d(TAG_LOG, EstAux)
+            delay(1000)
         }
+    }
+
+    fun setCuentaAtras(cuentaAux: String) {
+        Datos.numeroCA = cuentaAux
+        CALiveData.value = Datos.numeroCA
+    }
+
+    fun getCuertaAtras(): String {
+        return Datos.numeroCA
     }
 }

@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
         setContent {
-            MVVM_basicTheme {
+            MVVM_basicTheme() {
                 // llamamos a la IU pasando el ViewModel
                 IU(miViewModel)
             }
