@@ -8,7 +8,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class MyViewModel(): ViewModel() {
+object MyViewModel: ViewModel() { //Se pasa de clase a objeto
 
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
